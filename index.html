@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceFound | Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+
+    <div id="toast-container"></div>
+
+    <nav id="main-nav" class="navbar glass" style="display: none;">
+        <div class="container nav-content">
+            <h1 class="logo">Trace<span class="gradient-text">Found</span></h1>
+            
+            <div class="nav-links">
+                <a href="#" onclick="showSection('landing')" class="nav-link active">Home</a>
+                <a href="#" onclick="showSection('feed')" class="nav-link">Browse Items</a>
+                <a href="#" onclick="showSection('post')" class="nav-link highlight">Report</a>
+            </div>
+
+            <div class="user-controls">
+                <div class="user-badge">
+                    <div class="avatar-circle" id="navAvatar">U</div>
+                    <span id="welcomeMsg" class="desktop-only">User</span>
+                </div>
+                <button onclick="logout()" class="btn-logout">
+                    <span class="desktop-only">Sign Out</span>
+                    <span class="mobile-only">🚪</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <section id="auth" class="auth-wrapper">
+            <div class="auth-card">
+                <div class="auth-visual">
+                    <div class="visual-content">
+                        <div class="brand-badge">Trace<span>Found</span></div>
+                        <h2>Reconnect with<br>your belongings.</h2>
+                        <p>The smartest way to track lost and found items in your campus.</p>
+                        <div class="shape-circle circle-1"></div>
+                        <div class="shape-circle circle-2"></div>
+                        <div class="glass-card-float"><span>🔍</span> Found it!</div>
+                    </div>
+                </div>
+                <div class="auth-forms">
+                    <div class="auth-header">
+                        <div class="tab-switcher">
+                            <button onclick="toggleAuth('login')" id="tab-login" class="active">Sign In</button>
+                            <button onclick="toggleAuth('register')" id="tab-reg">Sign Up</button>
+                        </div>
+                    </div>
+                    <div id="loginDiv" class="form-animate">
+                        <div class="text-header">
+                            <h3>Welcome Back! 👋</h3>
+                            <p>Enter your credentials to access your account.</p>
+                        </div>
+                        <form id="loginForm">
+                            <div class="input-group-modern">
+                                <input type="text" id="loginUsername" required placeholder=" ">
+                                <label>Username</label>
+                            </div>
+                            <div class="input-group-modern">
+                                <input type="password" id="loginPassword" required placeholder=" ">
+                                <label>Password</label>
+                            </div>
+                            <button type="submit" class="btn-modern">Sign In</button>
+                        </form>
+                    </div>
+                    <div id="registerDiv" class="form-animate" style="display:none;">
+                        <div class="text-header">
+                            <h3>Get Started 🚀</h3>
+                            <p>Create your account to start reporting items.</p>
+                        </div>
+                        <form id="registerForm">
+                            <div class="input-group-modern">
+                                <input type="text" id="regName" required placeholder=" ">
+                                <label>Full Name</label>
+                            </div>
+                            <div class="input-group-modern">
+                                <input type="text" id="regUsername" required placeholder=" ">
+                                <label>Username</label>
+                            </div>
+                            <div class="input-group-modern">
+                                <input type="password" id="regPassword" required placeholder=" ">
+                                <label>Password</label>
+                            </div>
+                            <button type="submit" class="btn-modern">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="app-content" style="display: none;">
+            
+            <section id="landing-view">
+                <div class="landing-grid">
+                    <div class="landing-text">
+                        <h1 class="big-title">Find & Recover<br><span class="gradient-text">With Ease.</span></h1>
+                        <p class="big-desc">Experience effortless recovery with our dedicated lost and found service for students and staff.</p>
+                        <div class="landing-stats">
+                            <div class="stat-item"><strong>500+</strong> <span>Items Returned</span></div>
+                            <div class="stat-item"><strong>24/7</strong> <span>Always Active</span></div>
+                        </div>
+                    </div>
+                    <div class="landing-actions">
+                        <div class="action-card lost-bg" onclick="filterFeed('found')">
+                            <div class="action-text">
+                                <h3>I Lost Something</h3>
+                                <p>Browse found items.</p>
+                            </div>
+                            <div class="action-icon">📦</div>
+                        </div>
+                        <div class="action-card found-bg" onclick="showSection('post')">
+                            <div class="action-text">
+                                <h3>I Found Something</h3>
+                                <p>Report an item.</p>
+                            </div>
+                            <div class="action-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feed-view" style="display: none;">
+                <div class="hero-section">
+                    <h2 class="hero-title">Browse Items</h2>
+                    <div class="hero-bar">
+                        <div class="search-pill">
+                            <span>🔍</span>
+                            <input type="text" id="searchBox" placeholder="Search item name..." oninput="searchItems()">
+                        </div>
+                        <div class="filter-pills">
+                            <button onclick="filterFeed('all')" class="pill-btn active">All</button>
+                            <button onclick="filterFeed('lost')" class="pill-btn">Lost</button>
+                            <button onclick="filterFeed('found')" class="pill-btn">Found</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="list" class="item-grid-modern"></div>
+            </section>
+
+            <section id="post-view" style="display: none;">
+                <div class="form-card-centered">
+                    <div class="card-header-center">
+                        <h2>📝 Post a Report</h2>
+                        <button onclick="showSection('landing')" class="btn-text">Cancel</button>
+                    </div>
+                    <form id="itemForm" class="grid-form">
+                        <div class="input-group-premium full-width">
+                            <div class="file-drop-area">
+                                <span class="file-msg">📸 Click to Upload Item Photo</span>
+                                <input type="file" id="itemImage" class="file-input" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="input-group-premium">
+                            <input type="text" id="itemName" required placeholder=" ">
+                            <label>Item Name</label>
+                        </div>
+                        <div class="input-group-premium">
+                            <input type="text" id="itemLocation" required placeholder=" ">
+                            <label>Location</label>
+                        </div>
+                        <div class="input-group-premium">
+                            <input type="date" id="itemDate" required>
+                        </div>
+                        <div class="input-group-premium select-wrapper">
+                            <select id="itemType">
+                                <option value="lost">I Lost This</option>
+                                <option value="found">I Found This</option>
+                            </select>
+                        </div>
+                        <div class="input-group-premium full-width">
+                            <textarea id="itemDesc" rows="3" required placeholder=" "></textarea>
+                            <label>Description</label>
+                        </div>
+                        <button type="submit" class="btn-primary full-width glow-effect">Submit Report</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <nav id="mobile-nav" class="mobile-nav glass" style="display: none;">
+        <a href="#" onclick="showSection('landing')" class="mobile-link active">
+            <span class="icon">🏠</span>
+            <span class="text">Home</span>
+        </a>
+        <a href="#" onclick="showSection('feed')" class="mobile-link">
+            <span class="icon">🔍</span>
+            <span class="text">Browse</span>
+        </a>
+        <a href="#" onclick="showSection('post')" class="mobile-link highlight">
+            <span class="icon">➕</span>
+            <span class="text">Report</span>
+        </a>
+    </nav>
+
+    <footer id="main-footer" style="display: none;">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Trace<span>Found</span></h3>
+                <p>Helping you reconnect with what matters.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Site</h4>
+                <a href="#" onclick="showSection('landing')">Home</a>
+                <a href="#" onclick="showSection('feed')">Browse</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>Email: help@tracefound.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 TraceFound.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
